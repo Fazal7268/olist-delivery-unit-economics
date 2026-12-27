@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Data & Databases (do not commit raw Kaggle CSVs or local DB files)
+data/*.csv
+data/*.duckdb
+data/*.duckdb.wal
+data/*.db
+
+# OS
+.DS_Store
+Thumbs.db
