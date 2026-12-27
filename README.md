@@ -40,7 +40,23 @@ All checks were run via [`sql/01_data_audit.sql`](sql/01_data_audit.sql) against
 - **Sample window:** Data covers 2016–2018 and reflects Olist's marketplace and Brazilian carrier network during that period.
 - **Conservative delivery estimates:** `order_estimated_delivery_date` includes buffer, so `seller_dispatch_delay_days > 0` does not always result in a missed customer deadline.
 
-## 6. Setup & How to Run
+## 6. Power BI Dashboard & Visuals
+Built in Power BI Desktop (`dashboard/olist_dashboard.pbix`) connected directly to the clean PostgreSQL views.  
+**[Read the 1-Page Executive Case Study (PDF)](docs/case_study.pdf)**
+
+### Page 1 — Executive Summary
+![Executive Summary](dashboard/screenshots/01_executive_summary.png)
+
+### Page 2 — Delivery Root-Cause Analysis
+![Delivery Root-Cause Analysis](dashboard/screenshots/02_delivery_root_cause.png)
+
+### Page 3 — Seller Pareto & Freight Economics
+![Seller Pareto & Freight Economics](dashboard/screenshots/03_seller_pareto_freight.png)
+
+### Data Model (ERD)
+![Olist ERD](docs/erd.png)
+
+## 7. Setup & How to Run
 1. Download the **Brazilian E-Commerce Public Dataset by Olist** from Kaggle and place the 9 CSVs in `data/` (ignored by git).
 2. Create a PostgreSQL database named `olist` (`CREATE DATABASE olist;`).
 3. Install Python dependencies and run the loader + SQL scripts:
@@ -57,9 +73,9 @@ $env:DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/olist"
 .\.venv\Scripts\python.exe scripts/run_sql.py sql/05_seller_pareto_sla.sql
 ```
 
-## 7. Repository Structure
+## 8. Repository Structure
 - `sql/` — Schema (`00`), data audit (`01`), grain-safe views (`02`), and analytical queries (`03`–`05`)
 - `scripts/` — PostgreSQL bulk loader and SQL runner (`run_sql.py`)
 - `data/` — Local Kaggle CSV folder (gitignored)
-- `dashboard/` *(next)* — Power BI `.pbix` workbook and screenshots
-- `docs/` *(next)* — ERD diagram and 1-page case study PDF
+- `dashboard/` — Power BI `.pbix` workbook and exported page screenshots
+- `docs/` — ERD diagram (`erd.png`) and 1-page case study (`case_study.pdf`)
